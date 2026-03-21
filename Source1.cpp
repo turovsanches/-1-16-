@@ -12,7 +12,32 @@ private:
     double volume;            // Объём в мл (число с запятой, например 250.0)
 
 public:
-    
+    Tea() : country("Unknown"), concentration(0.0), date("01.01.2000"), volume(0.0)
+    {
+        std::cout << "[Debug]: Вызван конструктор без параметров" << std::endl;
+    }
+
+    // Конструктор с параметрами
+    Tea(std::string c, double con, std::string d, double v)
+        : country(c), concentration(con), date(d), volume(v)
+    {
+        std::cout << "[Debug]: Вызван конструктор с параметрами" << std::endl;
+    }
+
+    // Конструктор копирования (обязателен по заданию)
+    Tea(const Tea& other)
+        : country(other.country), concentration(other.concentration),
+        date(other.date), volume(other.volume)
+    {
+        std::cout << "[Debug]: Вызван конструктор копирования" << std::endl;
+    }
+
+    // Деструктор
+    ~Tea()
+    {
+        std::cout << "[Debug]: Вызван деструктор" << std::endl;
+    }
+
 };
 
 int main() 
