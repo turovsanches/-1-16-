@@ -117,8 +117,32 @@ public:
             date == other.date && volume == other.volume);
     }
 
-
+    friend std::ostream& operator<<(std::ostream& os, const Tea& obj);
+    friend std::istream& operator>>(std::istream& is, Tea& obj);
 };
+
+std::ostream& operator<<(std::ostream& os, const Tea& obj) {
+    os << "\n===== ДАННЫЕ ОБЪЕКТА ЧАЙ =====" << std::endl;
+    os << "Страна производитель: " << obj.country << std::endl;
+    os << "Концентрация чая:     " << obj.concentration << std::endl;
+    os << "Дата изготовления:    " << obj.date << std::endl;
+    os << "Объём (мл):           " << obj.volume << std::endl;
+    os << "==============================" << std::endl;
+    return os;
+}
+
+// Реализация ввода (operator>>)
+std::istream& operator>>(std::istream& is, Tea& obj) {
+    std::cout << "[Ввод] Введите страну: ";
+    is >> obj.country;
+    std::cout << "[Ввод] Введите концентрацию: ";
+    is >> obj.concentration;
+    std::cout << "[Ввод] Введите дату: ";
+    is >> obj.date;
+    std::cout << "[Ввод] Введите объём: ";
+    is >> obj.volume;
+    return is;
+}
 
 int main() 
 {
