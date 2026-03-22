@@ -38,6 +38,69 @@ public:
         std::cout << "[Debug]: Вызван деструктор" << std::endl;
     }
 
+    // Геттеры (получение данных)
+    std::string getCountry() const 
+    {
+        std::cout << "[Debug]: getCountry" << std::endl;
+        return country;
+    }
+    double getConcentration() const 
+    {
+        std::cout << "[Debug]: getConcentration" << std::endl;
+        return concentration;
+    }
+    std::string getDate() const 
+    {
+        std::cout << "[Debug]: getDate" << std::endl;
+        return date;
+    }
+    double getVolume() const 
+    {
+        std::cout << "[Debug]: getVolume" << std::endl;
+        return volume;
+    }
+
+    // Сеттеры (изменение данных)
+    void setCountry(std::string c) 
+    {
+        std::cout << "[Debug]: setCountry" << std::endl;
+        country = c;
+    }
+    void setConcentration(double con) 
+    {
+        std::cout << "[Debug]: setConcentration" << std::endl;
+        concentration = con;
+    }
+    void setDate(std::string d) 
+    {
+        std::cout << "[Debug]: setDate" << std::endl;
+        date = d;
+    }
+    void setVolume(double v) 
+    {
+        std::cout << "[Debug]: setVolume" << std::endl;
+        volume = v;
+    }
+
+    void brewAndDrink() {
+        std::cout << "[Debug]: brewAndDrink" << std::endl;
+        volume = 0;
+    }
+
+    void brewWithMilk() {
+        std::cout << "[Debug]: brewWithMilk" << std::endl;
+        volume += 50;
+    }
+
+    void heatUp() {
+        std::cout << "[Debug]: heatUp" << std::endl;
+    }
+
+    void fiveOClock() {
+        std::cout << "[Debug]: fiveOClock" << std::endl;
+    }
+
+
 };
 
 int main() 
