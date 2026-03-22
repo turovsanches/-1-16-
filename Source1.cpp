@@ -100,6 +100,23 @@ public:
         std::cout << "[Debug]: fiveOClock" << std::endl;
     }
 
+    Tea& operator=(const Tea& other) {
+        std::cout << "[Debug]: operator=" << std::endl;
+        if (this != &other) {
+            country = other.country;
+            concentration = other.concentration;
+            date = other.date;
+            volume = other.volume;
+        }
+        return *this;
+    }
+
+    bool operator==(const Tea& other) const {
+        std::cout << "[Debug]: operator==" << std::endl;
+        return (country == other.country && concentration == other.concentration &&
+            date == other.date && volume == other.volume);
+    }
+
 
 };
 
