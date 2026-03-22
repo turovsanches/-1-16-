@@ -82,6 +82,24 @@ public:
         volume = v;
     }
 
+    void brewAndDrink() {
+        std::cout << "[Debug]: brewAndDrink" << std::endl;
+        volume = 0;
+    }
+
+    void brewWithMilk() {
+        std::cout << "[Debug]: brewWithMilk" << std::endl;
+        volume += 50;
+    }
+
+    void heatUp() {
+        std::cout << "[Debug]: heatUp" << std::endl;
+    }
+
+    void fiveOClock() {
+        std::cout << "[Debug]: fiveOClock" << std::endl;
+    }
+
 
 };
 
